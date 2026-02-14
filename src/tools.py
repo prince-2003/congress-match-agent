@@ -68,6 +68,7 @@ def _parse_npi_record(record: dict) -> dict:
         "npi_number": record.get("number"),
         "first_name": basic.get("firstName", ""),
         "last_name": basic.get("lastName", ""),
+        "organization_name": basic.get("organizationName", ""),
         "address_1": address.get("addressLine1", ""),
         "city": address.get("city", ""),
         "state": address.get("state", ""),
