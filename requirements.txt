@@ -1,4 +1,7 @@
 google-genai
+langgraph
+langchain-google-genai
+langchain-core
 mlflow
 pandas
 geopy
