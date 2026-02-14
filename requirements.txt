@@ -1,0 +1,6 @@
+google-genai
+mlflow
+pandas
+geopy
+requests
+python-dotenv
