@@ -134,19 +134,24 @@ _OPENCAGE_API_KEY = os.environ.get("OPENCAGE_API_KEY", "")
 _geocode_cache: dict[str, tuple[float, float]] = {}
 
 
-def get_lat_long(city_state: str) -> tuple[float, float]:
-    """Return (latitude, longitude) for a *city, state* string via OpenCage.
+def get_lat_long(address: str) -> tuple[float, float]:
+    """Return (latitude, longitude) for an address string via OpenCage.
+
+    Accepts any location string — a full street address, city/state,
+    hospital name + state, zip code, etc.  More detail = more precision.
+    Examples: "123 Main St, Seattle, WA 98101", "Chicago, IL",
+              "Carilion Medical Center, VA".
 
     Results are cached in-memory. Falls back to (0.0, 0.0) if the API
     call fails or returns no results.
     """
-    if city_state in _geocode_cache:
-        return _geocode_cache[city_state]
+    if address in _geocode_cache:
+        return _geocode_cache[address]
 
     try:
         resp = requests.get(
             _OPENCAGE_URL,
-            params={"key": _OPENCAGE_API_KEY, "q": city_state, "limit": 1},
+            params={"key": _OPENCAGE_API_KEY, "q": address, "limit": 1},
             timeout=10,
         )
         resp.raise_for_status()
@@ -154,7 +159,7 @@ def get_lat_long(city_state: str) -> tuple[float, float]:
         if results:
             geo = results[0]["geometry"]
             coords = (geo["lat"], geo["lng"])
-            _geocode_cache[city_state] = coords
+            _geocode_cache[address] = coords
             return coords
     except Exception:
         pass
